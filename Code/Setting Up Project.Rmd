@@ -1,0 +1,22 @@
+---
+title: "Setting Up"
+author: "Marin Haluza"
+date: "2026-01-22"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+```
+
+```{r}
+#Set up folder using CIDAtools - Only need to do this once
+#library (CIDAtools)
+#CIDAtools::create_project("C:/Users/marin/OneDrive/BIOS-6623-Project-1")
+
+#Upload Raw Data Into a Data Frame - Reproducible using here
+proj1_data <- read.csv(here::here("DataRaw", "project1data.csv"))
+                           
+```
+
