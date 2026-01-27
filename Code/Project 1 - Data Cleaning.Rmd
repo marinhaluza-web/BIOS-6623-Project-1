@@ -2,4 +2,32 @@
 title: "Project 1 - Data Cleaning"
 output: html_document
 ---
+```{r}
+#uploading data + importing relevant libraries
+
+proj1_data <- read.csv(here::here("DataRaw", "project1data.csv")) #the here command makes this reproducible from github
+
+library (gtsummary)
+
+```
+
+```{r}
+#Descriptive Statistics of Sample By Treatment Group
+#Table 1 - Continuous and Categorical Variables with Missing Values
+
+#creating table
+table_1 <- tbl_summary(proj1_data, by = trtgroup, 
+                       type = list( ~"continuous"),
+                       missing = "ifany",
+                      missing_text = "(Missing)",
+                       statistic = list(all_continuous()~"{mean} ({sd})"), include = c(age, sites, attachbase, attach1year, pdbase, pd1year )) #all variables to include
+  
+table_1
+
+
+```
+```{r}
+#Data Checking for Assumptions
+
+```
 
